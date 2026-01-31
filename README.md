@@ -18,6 +18,7 @@ Simple PHP project using [storyblok/php-content-api-client](https://github.com/s
 1. Install dependencies: `composer install`
 2. Set your Storyblok token in `index.php`
 3. Run: `php -S localhost:8000`
+4. You can also run https like `local-ssl-proxy --source 8443 --target 8000` (You have to have `local-ssl-proxy` installed globally)
 
 ## Usage
 
