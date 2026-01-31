@@ -1,0 +1,13 @@
+{
+  "name": "dipankarmaikap/php-storyblok",
+  "description": "Simple PHP project using Storyblok API",
+  "require": {
+    "storyblok/php-content-api-client": "^1.15",
+    "league/plates": "^3.5"
+  },
+  "autoload": {
+    "psr-4": {
+      "App\\": "src/"
+    }
+  }
+}

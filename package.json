@@ -1,0 +1,21 @@
+{
+  "name": "php-storyblok",
+  "module": "index.ts",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "bun build src/app.ts --outdir public --minify",
+    "watch": "bun build src/app.ts --outdir public --watch"
+  },
+  "devDependencies": {
+    "@types/bun": "latest"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@storyblok/js": "^4.4.4",
+    "@storyblok/preview-bridge": "^2.1.6",
+    "morphdom": "^2.7.8"
+  }
+}
