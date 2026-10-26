@@ -2,6 +2,8 @@
 
 namespace App\Helpers;
 
+use Storyblok\Api\Domain\Type\Editable;
+
 class StoryblokEditable
 {
     /**
@@ -9,26 +11,20 @@ class StoryblokEditable
      */
     public static function getAttributes(array $blok): string
     {
-        if (!is_array($blok) || !isset($blok['_editable'])) {
+        if (!isset($blok['_editable'])) {
             return '';
         }
 
         try {
-            $editable = $blok['_editable'];
-            $json = preg_replace('/^<!--#storyblok#/', '', $editable);
-            $json = preg_replace('/-->$/', '', $json);
-            $options = json_decode($json, true);
-
-            if ($options && isset($options['id'], $options['uid'])) {
-                $dataBlokC = htmlspecialchars(json_encode($options), ENT_QUOTES, 'UTF-8');
-                $dataBlokUid = htmlspecialchars("{$options['id']}-{$options['uid']}", ENT_QUOTES, 'UTF-8');
-                
-                return "data-blok-c=\"{$dataBlokC}\" data-blok-uid=\"{$dataBlokUid}\"";
-            }
-        } catch (\Exception $e) {
-            // Silently fail
+            $editable = new Editable($blok['_editable']);
+        } catch (\InvalidArgumentException $e) {
+            // Malformed/missing _editable comment, e.g. outside the visual editor
+            return '';
         }
 
-        return '';
+        $dataBlokC = htmlspecialchars(json_encode($editable->toArray()), ENT_QUOTES, 'UTF-8');
+        $dataBlokUid = htmlspecialchars("{$editable->id->value}-{$editable->uuid->value}", ENT_QUOTES, 'UTF-8');
+
+        return "data-blok-c=\"{$dataBlokC}\" data-blok-uid=\"{$dataBlokUid}\"";
     }
 }

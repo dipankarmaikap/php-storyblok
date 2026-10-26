@@ -2,8 +2,10 @@
 declare(strict_types=1);
 
 require_once __DIR__ . '/vendor/autoload.php';
-require_once __DIR__ . '/storyblok.php';
-require_once __DIR__ . '/src/helpers.php';
+require_once __DIR__ . '/src/Storyblok.php';
+require_once __DIR__ . '/src/Preview.php';
+require_once __DIR__ . '/src/StaticFiles.php';
+require_once __DIR__ . '/src/DemoData.php';
 
 use Storyblok\Api\StoriesApi;
 use Storyblok\Api\StoryblokClient;
@@ -27,9 +29,15 @@ if ($path === '') {
 }
 
 // Storyblok client
+$storyblokToken = getenv('STORYBLOK_TOKEN');
+if ($storyblokToken === false) {
+    http_response_code(500);
+    exit('STORYBLOK_TOKEN environment variable is not set.');
+}
+
 $client = new StoryblokClient(
     baseUri: 'https://api.storyblok.com',
-    token: 'rx5HiK86JpbzHIY9KuQJnAtt',
+    token: $storyblokToken,
 );
 $stories = new StoriesApi($client, version: 'draft');
 
