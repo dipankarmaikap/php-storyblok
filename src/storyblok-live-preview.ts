@@ -97,6 +97,10 @@ async function fetchRenderedHTML(
 export const livePreviewHandler = createLivePreviewHandler({
   currentRoot: () => document.body,
   update: ({ story, signal }) => fetchRenderedHTML(story, signal),
+  // Without this, morphdom replaces an element's attributes with whatever
+  // the freshly-rendered node has, dropping `data-blok-c`/`data-blok-uid`
+  // when the re-rendered HTML doesn't carry them for that node.
+  morph: { preserveElementAttributes: true },
   onBeforeUpdate: (story) => {
     if (isLivePreviewDisabled()) {
       return false;
